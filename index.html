@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Book Finder — Găsește cărți după titlu, autor sau subiect</title>
+    <style>
+        /* Structură minimală pentru vizualizare inițială */
+        :root { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+        body { margin: 0; padding: 1rem; background:#f7f7fb; color:#111; }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { margin-bottom: 1.5rem; }
+        form { display: flex; gap: .5rem; align-items: center; }
+        input[type="search"] { flex: 1; padding: .5rem .75rem; font-size: 1rem; border: 1px solid #cbd5e1; border-radius: 6px; }
+        button { padding: .5rem .75rem; font-size: 1rem; border-radius: 6px; border: 1px solid #64748b; background:#0ea5a0; color:white; cursor:pointer; }
+        button:disabled { opacity:.6; cursor: not-allowed; }
+        .results { margin-top: 1.25rem; }
+        .results-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+        .result-item { background: white; padding: .75rem; border-radius: 6px; border: 1px solid #e6edf3; }
+        .placeholder { color: #6b7280; }
+    </style>
+    <!-- Mută script-ul aici, chiar înainte de închiderea body -->
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Book Finder</h1>
+            <p class="placeholder">Introduceți un cuvânt cheie: titlu, autor sau subiect pentru a căuta cărți relevante.</p>
+        </header>
+
+        <!-- Formular de căutare (fără logică JS în această etapă) -->
+        <main>
+            <form id="searchForm" action="#" method="get" aria-label="Formular căutare cărți">
+                <label for="searchInput" class="visually-hidden">Cuvânt cheie</label>
+                <input
+                    id="searchInput"
+                    name="q"
+                    type="search"
+                    inputmode="search"
+                    placeholder="Ex: Dostoievski, programare, istorie"
+                    aria-label="Cuvânt cheie pentru căutare"
+                    required
+                />
+                <button id="searchButton" type="submit">Caută</button>
+            </form>
+
+            <!-- Zona de afișare a rezultatelor -->
+            <section id="results" class="results" aria-live="polite" aria-label="Rezultatele căutării">
+                <h2 class="visually-hidden">Rezultate</h2>
+
+                <!-- Stare inițială: mesaj placeholder -->
+                <p id="emptyMessage" class="placeholder">Introduceți un cuvânt cheie și apăsați "Caută" pentru a vedea rezultatele.</p>
+
+                <!-- Listă care va fi populată dinamic -->
+                <ul id="resultsList" class="results-list" hidden>
+                    <!-- Exemple structurale:
+                    <li class="result-item">
+                        <strong>Titlu carte</strong><br />
+                        <span>Autor • Editura • An</span>
+                        <p class="small">Scurt extras sau descriere.</p>
+                    </li>
+                    -->
+                </ul>
+            </section>
+        </main>
+
+        <footer style="margin-top:2rem; font-size:.9rem; color:#6b7280;">
+            <p>Prototip — interfață structurală pentru aplicația Book Finder.</p>
+        </footer>
+    </div>
+
+    <!-- Notă: logica JavaScript pentru efectuarea căutării și popularea #resultsList
+             va fi adăugată ulterior. -->
+</body>
+</html>
